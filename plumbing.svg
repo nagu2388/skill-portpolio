@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="plumbingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3182ce;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2c5282;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Pipe wrench shape -->
+  <path d="M20 30 L80 30 L80 40 L70 40 L70 60 L80 60 L80 70 L20 70 L20 60 L30 60 L30 40 L20 40 Z" 
+        fill="url(#plumbingGrad)" stroke="#1a365d" stroke-width="2"/>
+  
+  <!-- Pipe details -->
+  <rect x="35" y="35" width="30" height="8" fill="#4a5568" rx="2"/>
+  <rect x="35" y="57" width="30" height="8" fill="#4a5568" rx="2"/>
+  
+  <!-- Water drop -->
+  <path d="M50 20 C50 20, 45 25, 45 30 C45 33, 47 35, 50 35 C53 35, 55 33, 55 30 C55 25, 50 20, 50 20 Z" 
+        fill="#3182ce" opacity="0.8"/>
+  
+  <!-- Text -->
+  <text x="50" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#2d3748">Plumbing</text>
+</svg>
