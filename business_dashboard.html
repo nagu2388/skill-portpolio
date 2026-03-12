@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Business Dashboard - SkillTrust{% endblock %}
+
+{% block content %}
+<h2>Welcome, {{ session.user_name }}!</h2>
+
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <div class="stat-number">{{ jobs|length }}</div>
+        <div class="stat-label">Posted Jobs</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-number">{{ jobs|selectattr('application_count')|map(attribute='application_count')|sum or 0 }}</div>
+        <div class="stat-label">Total Applications</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-number">{{ business.location }}</div>
+        <div class="stat-label">Location</div>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Business Profile</h3>
+        </div>
+        <div class="card-body">
+            <p><strong>Business Name:</strong> {{ business.name }}</p>
+            <p><strong>Email:</strong> {{ business.email }}</p>
+            <p><strong>Phone:</strong> {{ business.phone }}</p>
+            <p><strong>Location:</strong> {{ business.location }}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Quick Actions</h3>
+        </div>
+        <div class="card-body">
+            <a href="{{ url_for('post_job') }}" class="btn btn-primary mb-2">Post New Job</a><br>
+            <a href="{{ url_for('search_workers') }}" class="btn btn-secondary mb-2">Find Workers</a><br>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-2">
+    <div class="card-header">
+        <h3 class="card-title">Your Posted Jobs</h3>
+    </div>
+    <div class="card-body">
+        {% if jobs %}
+            {% for job in jobs %}
+                <div class="job-card">
+                    <h4 class="job-title">{{ job.title }}</h4>
+                    <div class="job-meta">
+                        <strong>Skill Required:</strong> {{ job.skill_name or 'Any' }}<br>
+                        <strong>Location:</strong> {{ job.location }}<br>
+                        <strong>Status:</strong> 
+                        <span class="status status-{{ job.status }}">{{ job.status.title() }}</span><br>
+                        <strong>Applications:</strong> {{ job.application_count or 0 }}
+                    </div>
+                    <div class="job-description">
+                        <p>{{ job.description[:200] }}{% if job.description|length > 200 %}...{% endif %}</p>
+                    </div>
+                    {% if job.application_count > 0 %}
+                        <a href="#" class="btn btn-outline">View Applications</a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You haven't posted any jobs yet. <a href="{{ url_for('post_job') }}">Post your first job</a> to start finding skilled workers.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

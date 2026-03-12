@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Messages - SkillTrust{% endblock %}
+
+{% block content %}
+<h2>Messages</h2>
+<p>Communication with workers and businesses</p>
+
+{% if messages %}
+    <div class="message-list">
+        {% for message in messages %}
+            <div class="card message-item {% if not message.is_read %}unread{% endif %}">
+                <div class="message-header">
+                    <strong>From: {{ message.sender_name }}</strong>
+                    {% if message.job_title %}
+                        <span class="job-reference">Re: {{ message.job_title }}</span>
+                    {% endif %}
+                    <small class="message-date">{{ message.created_at }}</small>
+                </div>
+                <div class="message-content">
+                    <p>{{ message.message }}</p>
+                </div>
+                <div class="message-actions">
+                    <button class="btn btn-outline">Reply</button>
+                    {% if not message.is_read %}
+                        <span class="unread-badge">New</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <h3>No Messages</h3>
+        <p>You haven't received any messages yet.</p>
+    </div>
+{% endif %}
+
+<style>
+.message-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.message-item {
+    margin-bottom: 1rem;
+    border-left: 4px solid #e2e8f0;
+}
+
+.message-item.unread {
+    border-left-color: #667eea;
+    background-color: #f7fafc;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.job-reference {
+    background-color: #edf2f7;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+.message-date {
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.message-content {
+    margin: 1rem 0;
+}
+
+.message-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.unread-badge {
+    background-color: #667eea;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+</style>
+{% endblock %}

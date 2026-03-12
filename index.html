@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}SkillTrust - Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>SkillTrust</h1>
+        <p>Connecting skilled rural workers with local job opportunities</p>
+        <div>
+            <a href="{{ url_for('register_worker') }}" class="btn btn-primary">Join as Worker</a>
+            <a href="{{ url_for('register_business') }}" class="btn btn-secondary">Join as Business</a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="grid grid-3">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">For Workers</h3>
+            </div>
+            <div class="card-body">
+                <p>Create your digital profile, showcase your skills, and find local job opportunities. Build your reputation through ratings from satisfied businesses.</p>
+                <a href="{{ url_for('register_worker') }}" class="btn btn-primary mt-2">Get Started</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">For Businesses</h3>
+            </div>
+            <div class="card-body">
+                <p>Find skilled workers in your area. Post jobs, review worker profiles, and hire with confidence using our rating system.</p>
+                <a href="{{ url_for('register_business') }}" class="btn btn-secondary mt-2">Get Started</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">How It Works</h3>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>Workers register and create profiles</li>
+                    <li>Businesses post job opportunities</li>
+                    <li>Workers apply for relevant jobs</li>
+                    <li>Businesses hire and rate workers</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <section class="mt-2">
+        <h2 class="text-center">Popular Skills</h2>
+        <div class="grid grid-4">
+            <div class="card text-center">
+                <img src="{{ url_for('static', filename='images/skills/plumbing.svg') }}" alt="Plumbing" class="skill-image">
+                <h3>🔧 Plumbing</h3>
+                <p>Expert plumbing services for residential and commercial needs</p>
+            </div>
+            <div class="card text-center">
+                <img src="{{ url_for('static', filename='images/skills/masonry.svg') }}" alt="Masonry" class="skill-image">
+                <h3>🧱 Masonry</h3>
+                <p>Skilled masons for construction and repair work</p>
+            </div>
+            <div class="card text-center">
+                <img src="{{ url_for('static', filename='images/skills/electrical.svg') }}" alt="Electrical" class="skill-image">
+                <h3>⚡ Electrical</h3>
+                <p>Professional electrical installation and maintenance</p>
+            </div>
+            <div class="card text-center">
+                <img src="{{ url_for('static', filename='images/skills/solar.svg') }}" alt="Solar Installation" class="skill-image">
+                <h3>☀️ Solar Installation</h3>
+                <p>Renewable energy experts for solar panel installation</p>
+            </div>
+        </div>
+        <div class="grid grid-4 mt-2">
+            <div class="card text-center">
+                <img src="{{ url_for('static', filename='images/skills/carpentry.svg') }}" alt="Carpentry" class="skill-image">
+                <h3>🔨 Carpentry</h3>
+                <p>Expert carpenters for custom woodworking and construction</p>
+            </div>
+            <div class="card text-center">
+                <img src="{{ url_for('static', filename='images/skills/painting.svg') }}" alt="Painting" class="skill-image">
+                <h3>🎨 Painting</h3>
+                <p>Professional painting services for all surfaces</p>
+            </div>
+            <div class="card text-center">
+                <img src="{{ url_for('static', filename='images/skills/welding.svg') }}" alt="Welding" class="skill-image">
+                <h3>⚡ Welding</h3>
+                <p>Skilled welders for metal fabrication and repair</p>
+            </div>
+            <div class="card text-center">
+                <img src="{{ url_for('static', filename='images/skills/general_labor.svg') }}" alt="General Labor" class="skill-image">
+                <h3>💪 General Labor</h3>
+                <p>Reliable workers for general construction and maintenance</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Add Portfolio Item - SkillTrust{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Add Portfolio Item</h2>
+    <p>Showcase your completed work to potential employers</p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="title">Project Title *</label>
+            <input type="text" id="title" name="title" placeholder="e.g., Kitchen Renovation" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Project Description *</label>
+            <textarea id="description" name="description" placeholder="Describe the project, your role, challenges overcome..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="image_url">Image URL</label>
+            <input type="url" id="image_url" name="image_url" placeholder="https://example.com/image.jpg">
+            <small>Add a photo of your completed work</small>
+        </div>
+
+        <div class="form-group">
+            <label for="project_date">Project Date *</label>
+            <input type="date" id="project_date" name="project_date" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add to Portfolio</button>
+    </form>
+
+    <p class="mt-2 text-center">
+        <a href="{{ url_for('worker_portfolio') }}">Back to Portfolio</a>
+    </p>
+</div>
+{% endblock %}

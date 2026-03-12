@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SkillTrust - Connect Rural Workers with Local Jobs{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="{{ url_for('index') }}" class="logo">SkillTrust</a>
+            <ul class="nav-links">
+                {% if session.user_id %}
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    {% if session.user_type == 'worker' %}
+                        <li><a href="{{ url_for('worker_dashboard') }}">My Dashboard</a></li>
+                        <li><a href="{{ url_for('worker_portfolio') }}">Portfolio</a></li>
+                        <li><a href="{{ url_for('notifications') }}">Notifications</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('business_dashboard') }}">My Dashboard</a></li>
+                        <li><a href="{{ url_for('search_workers') }}">Find Workers</a></li>
+                        <li><a href="{{ url_for('post_job') }}">Post Job</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('messages') }}">Messages</a></li>
+                    <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('login') }}">Login</a></li>
+                    <li><a href="{{ url_for('register_worker') }}">Register as Worker</a></li>
+                    <li><a href="{{ url_for('register_business') }}">Register as Business</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 SkillTrust. Empowering rural workers and local businesses.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Post Job - SkillTrust{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Post a New Job</h2>
+    <p>Find skilled workers for your project</p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="title">Job Title *</label>
+            <input type="text" id="title" name="title" placeholder="e.g., Need plumber for bathroom renovation" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Job Description *</label>
+            <textarea id="description" name="description" placeholder="Describe the work needed, timeline, and any specific requirements..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="skill">Required Skill *</label>
+            <select id="skill" name="skill" required>
+                <option value="">Select a skill</option>
+                {% for skill in skills %}
+                    <option value="{{ skill.id }}">{{ skill.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Job Category</label>
+            <select id="category" name="category">
+                <option value="">Select a category</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Job Location *</label>
+            <input type="text" id="location" name="location" placeholder="City, State" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="budget">Budget</label>
+                <input type="text" id="budget" name="budget" placeholder="e.g., $500-1000">
+            </div>
+            
+            <div class="form-group">
+                <label for="urgency">Urgency</label>
+                <select id="urgency" name="urgency">
+                    <option value="normal">Normal</option>
+                    <option value="urgent">Urgent</option>
+                    <option value="asap">ASAP</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Post Job</button>
+    </form>
+
+    <p class="mt-2 text-center">
+        <a href="{{ url_for('business_dashboard') }}">Back to Dashboard</a>
+    </p>
+</div>
+{% endblock %}
